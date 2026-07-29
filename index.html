@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام الطاولات مع الحفظ</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="background-fixed"></div>
+
+    <!-- شاشة الدخول -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <div class="login-icon">☕</div>
+            <h2>تسجيل الدخول</h2>
+            <p class="login-subtitle">نظام إدارة الطاولات</p>
+            <form id="loginForm">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" placeholder="admin" required />
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="********" required />
+                <button type="submit" class="btn btn-primary login-btn">دخول</button>
+                <p id="loginMsg" class="login-msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div class="app-layout" id="appLayout" style="display:none;">
+        
+        <!-- الشريط الجانبي الأيمن -->
+        <aside class="sidebar">
+            <h2 class="sidebar-title">☕ المشروبات</h2>
+            <div class="drinks-container" id="drinksContainer">
+                <!-- تملأ من JS -->
+            </div>
+            <div class="sidebar-actions">
+                <button class="btn btn-add-drink" id="addDrinkBtn">➕ إضافة مشروب</button>
+                <button class="btn btn-danger" id="deleteAllDrinksBtn">🗑️ حذف الكل</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <div class="top-bar">
+                <button class="btn btn-add-table" id="addTableBtn">➕ إضافة طاولة جديدة</button>
+                <span class="table-counter" id="tableCounter">عدد الطاولات: 0</span>
+            </div>
+            <div class="tables-grid" id="tablesGrid">
+                <!-- الطاولات تضاف هنا -->
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة إضافة مشروب -->
+    <div class="modal-overlay" id="addDrinkModal">
+        <div class="modal-content">
+            <span class="modal-close" id="addDrinkModalClose">&times;</span>
+            <h2>➕ إضافة مشروب جديد</h2>
+            <label>اسم المشروب:</label>
+            <input type="text" id="newDrinkName" placeholder="مثال: عصير" />
+            <label>الأيقونة (إيموجي):</label>
+            <input type="text" id="newDrinkEmoji" value="🧃" />
+            <label>السعر (ج):</label>
+            <input type="number" id="newDrinkPrice" value="10" min="0" step="1" />
+            <button class="btn btn-primary" id="confirmAddDrink">إضافة المشروب</button>
+        </div>
+    </div>
+
+    <!-- نافذة الفاتورة -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="modal-content">
+            <span class="modal-close" id="invoiceClose">&times;</span>
+            <h2>🧾 الفاتورة</h2>
+            <div id="invoiceBody"></div>
+            <div class="invoice-total" id="invoiceTotal"></div>
+            <div class="invoice-actions">
+                <button class="btn btn-secondary" id="closeInvoice">تم</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
